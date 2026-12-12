@@ -13,9 +13,16 @@ const webhookWorker = new Worker(
 
     async (job) => {
         const { deliveryId } = job.data;
-console.log("Job options:", job.opts);
-console.log("Max attempts:", job.opts.attempts);
-        console.log("Processing delivery:", deliveryId);
+
+        const maxAttempts = Number(job.opts.attempts ?? 1);
+        const currentAttempt = job.attemptsMade + 1;
+
+        console.log("\n================================");
+        console.log("PROCESSING WEBHOOK DELIVERY");
+        console.log("Job ID:", job.id);
+        console.log("Delivery ID:", deliveryId);
+        console.log(`Attempt: ${currentAttempt}/${maxAttempts}`);
+        console.log("================================");
 
         const delivery = await Delivery.findById(deliveryId);
 
@@ -61,7 +68,8 @@ console.log("Max attempts:", job.opts.attempts);
             // Generate HMAC SHA-256 signature
             const signature = crypto
                 .createHmac("sha256", webhook.secret)
-                .update(body) .digest("hex");
+                .update(body)
+                .digest("hex");
 
             // Send webhook request
             const response = await fetch(webhook.url, {
@@ -85,8 +93,7 @@ console.log("Max attempts:", job.opts.attempts);
             delivery.responseStatus = response.status;
 
             if (!response.ok) {
-                throw new 
-               Error(
+                throw new Error(
                     `Webhook returned HTTP ${response.status}: ${responseBody.slice(0, 500)}`
                 );
             }
@@ -98,7 +105,11 @@ console.log("Max attempts:", job.opts.attempts);
 
             await delivery.save();
 
-            console.log("Delivery successful:", deliveryId);
+            console.log("\n================================");
+            console.log("WEBHOOK DELIVERY SUCCESSFUL");
+            console.log("Delivery ID:", deliveryId);
+            console.log("HTTP Status:", response.status);
+            console.log("================================\n");
 
             return {
                 success: true,
@@ -108,10 +119,6 @@ console.log("Max attempts:", job.opts.attempts);
 
         } catch (error) {
             // Determine whether BullMQ will retry this job
-            const maxAttempts = Number(job.opts.attempts ?? 1);
-
-            const currentAttempt = job.attemptsMade + 1;
-
             const willRetry = currentAttempt < maxAttempts;
 
             delivery.status = willRetry ? "pending" : "failed";
@@ -119,10 +126,18 @@ console.log("Max attempts:", job.opts.attempts);
 
             await delivery.save();
 
+            console.error("\n================================");
             console.error(
-                `Delivery attempt ${currentAttempt}/${maxAttempts} failed:`,
-                error.message
+                `WEBHOOK DELIVERY FAILED: ${currentAttempt}/${maxAttempts}`
             );
+            console.error("Delivery ID:", deliveryId);
+            console.error("Error:", error.message);
+            console.error(
+                willRetry
+                    ? "Next action: BullMQ will retry this job."
+                    : "Next action: Maximum attempts reached."
+            );
+            console.error("================================\n");
 
             // BullMQ must receive the error to perform its retry logic
             throw error;
@@ -135,16 +150,21 @@ console.log("Max attempts:", job.opts.attempts);
     }
 );
 
-webhookWorker.on("completed", (job) => {
-    console.log("Job completed:", job.id);
+// BullMQ job completed successfully
+webhookWorker.on("completed", (job, result) => {
+    console.log("\n[BULLMQ] Job completed:", job.id);
+    console.log("[BULLMQ] Delivery ID:", result?.deliveryId);
 });
 
-webhookWorker.on("failed",(job,error) => {
-console.log("job failed", job?.id,error.message);
+// BullMQ job failed after exhausting attempts
+webhookWorker.on("failed", (job, error) => {
+    console.error("\n[BULLMQ] Job failed:", job?.id);
+    console.error("[BULLMQ] Error:", error.message);
 });
 
+// Worker-level errors
 webhookWorker.on("error", (error) => {
-    console.error("Worker error:", error.message);
+    console.error("[WORKER ERROR]:", error.message);
 });
 
 export default webhookWorker;
