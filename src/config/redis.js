@@ -1,14 +1,14 @@
 import IORedis from "ioredis";
 
-const redisConnection= new IORedis({
-    host : (process.env.REDIS_HOST||"127.0.0.0"),
-    port :Number(process.env.REDIS_PORT||6379),
-  maxRetriesPerRequest: null
+const redisConnection = new IORedis(
+    process.env.REDIS_URL,
+    {
+        maxRetriesPerRequest: null
+    }
+);
 
-});
-
-redisConnection.on("connect",()=>{
-console.log("connected to the Redis");
+redisConnection.on("connect", () => {
+    console.log("Redis connected successfully");
 });
 
 redisConnection.on("error", (err) => {
