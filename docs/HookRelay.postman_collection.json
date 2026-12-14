@@ -1,0 +1,251 @@
+{
+  "info": {
+    "_postman_id": "9b62587c-4d33-4b7a-84e1-279e9e89b6a7",
+    "name": "HookRelay",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57740328",
+    "_collection_link": "https://go.postman.co/collection/57740328-9b62587c-4d33-4b7a-84e1-279e9e89b6a7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"HookRelay Test\",\n  \"email\": \"your-new-test-email@example.com\",\n  \"password\": \"YourOwnStrongPassword123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://hookrelay-z5o7.onrender.com/api/auth/register",
+          "protocol": "https",
+          "host": [
+            "hookrelay-z5o7",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "login",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjFmYzUxOTFlNGU1OGRkMjBjYjZhMTMiLCJpYXQiOjE3OTcyNDQzMTcsImV4cCI6MTc5Nzg0OTExN30.frmLmxgcbIwhQHQT149sa7gUWsQiZhyFeFnue_hEMTQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"your-new-test-email@example.com\",\n  \"password\": \"YourOwnStrongPassword123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://hookrelay-z5o7.onrender.com/api/auth/login",
+          "protocol": "https",
+          "host": [
+            "hookrelay-z5o7",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Organization",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjFmYzUxOTFlNGU1OGRkMjBjYjZhMTMiLCJpYXQiOjE3OTcyNDQzMTcsImV4cCI6MTc5Nzg0OTExN30.frmLmxgcbIwhQHQT149sa7gUWsQiZhyFeFnue_hEMTQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"HookRelay Demo Organization\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://hookrelay-z5o7.onrender.com/api/organizations",
+          "protocol": "https",
+          "host": [
+            "hookrelay-z5o7",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "organizations"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create webhook",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjFmYzUxOTFlNGU1OGRkMjBjYjZhMTMiLCJpYXQiOjE3OTcyNDQzMTcsImV4cCI6MTc5Nzg0OTExN30.frmLmxgcbIwhQHQT149sa7gUWsQiZhyFeFnue_hEMTQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"organizationId\": \"6b1fc6871e4e58dd20cb6a14\",\n  \"url\": \"https://webhook.site/YOUR_UNIQUE_ID\",\n  \"description\": \"HookRelay demo webhook\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://hookrelay-z5o7.onrender.com/api/webhooks",
+          "protocol": "https",
+          "host": [
+            "hookrelay-z5o7",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "webhooks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Event",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjFmYzUxOTFlNGU1OGRkMjBjYjZhMTMiLCJpYXQiOjE3OTcyNDQzMTcsImV4cCI6MTc5Nzg0OTExN30.frmLmxgcbIwhQHQT149sa7gUWsQiZhyFeFnue_hEMTQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"organizationId\": \"6b1fc6871e4e58dd20cb6a14\",\n  \"eventType\": \"order.created\",\n  \"payload\": {\n    \"orderId\": \"ORD1001\",\n    \"amount\": 2500,\n    \"customer\": \"HookRelay Demo\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://hookrelay-z5o7.onrender.com/api/events",
+          "protocol": "https",
+          "host": [
+            "hookrelay-z5o7",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "events"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Deliveries",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjFmYzUxOTFlNGU1OGRkMjBjYjZhMTMiLCJpYXQiOjE3OTcyNDQzMTcsImV4cCI6MTc5Nzg0OTExN30.frmLmxgcbIwhQHQT149sa7gUWsQiZhyFeFnue_hEMTQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://hookrelay-z5o7.onrender.com/api/deliveries/6b1fd175fd348f94d2bde12e/replay",
+          "protocol": "https",
+          "host": [
+            "hookrelay-z5o7",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "deliveries",
+            "6b1fd175fd348f94d2bde12e",
+            "replay"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0h6r",
+      "secret": true
+    }
+  ]
+}
